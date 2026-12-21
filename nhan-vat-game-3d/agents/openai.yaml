@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nhân vật anime cho game 3D"
+  short_description: "Từ ảnh hoặc GLB đến nhân vật có xương và cử động"
+  default_prompt: "Dùng $nhan-vat-game-3d để làm nhân vật có thể chơi từ mẫu của tôi, giữ nét mặt và kiểm tra khi chạy trong game."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phong cảnh game Three.js"
+  short_description: "Dựng cảnh đồng bộ với nhân vật và đo thời gian khung hình"
+  default_prompt: "Dùng $canh-game-threejs để cải thiện làng ven hồ, giữ rõ lối đi và đo khi nhân vật chạy qua cảnh."

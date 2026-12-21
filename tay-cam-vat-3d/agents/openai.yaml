@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bàn tay cầm vật trong game 3D"
+  short_description: "Sửa dáng ngón tay, cổ tay và tầm với bằng IK"
+  default_prompt: "Dùng $tay-cam-vat-3d để sửa cổ tay khi nhân vật nhấc vật ở góc xa rồi kiểm tra cả lúc thả tay."

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict'
+import { frameProbe } from '../canh-game-threejs/scripts/frame_probe.mjs'
+
+const probe = frameProbe({warmup: 1, samples: 4, targetFps: 50})
+assert.equal(probe.result().fps, null)
+for (const t of [0, 30, 30, 50]) assert.equal(probe.mark(t, {calls: 6, triangles: 4}), false)
+assert.equal(probe.result().frames, 1)
+assert.equal(probe.mark(2500, {hidden: true}), false)
+assert.equal(probe.mark(3000), false)
+assert.equal(probe.mark(3020, {calls: 2, triangles: 0}), false)
+probe.pause()
+assert.equal(probe.mark(0), false)
+assert.equal(probe.mark(50, {calls: 9, triangles: 44}), false)
+assert.throws(() => probe.mark(49), RangeError)
+assert.equal(probe.mark(60, {calls: 0}), true)
+assert.equal(probe.mark(600), true)
+const r = probe.result()
+assert.equal(r.complete, true)
+assert.equal(r.frames, 4)
+assert.equal(r.durationMs, 100)
+assert.equal(r.fps, 40)
+assert.deepEqual(r.frameMs, {samples: 4, p50: 20, p95: 50, p99: 50, max: 50})
+assert.equal(r.overBudget, 1)
+assert.equal(r.overDoubleBudget, 1)
+assert.equal(r.triangles.samples, 3)
+assert.equal(r.calls.p50, 2)
+for (const bad of [{warmup: -1}, {samples: 0}, {targetFps: NaN}]) {
+  assert.throws(() => frameProbe(bad), RangeError)
+}
+assert.throws(() => frameProbe().mark(NaN), TypeError)
+console.log('Frame probe OK')
