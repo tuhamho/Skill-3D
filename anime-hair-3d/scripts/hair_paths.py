@@ -116,6 +116,7 @@ def build_hair(guide, *, style="braid", name="Hair", radius=.05, turns=2,
     for k, label in enumerate(("SwingSin", "SwingCos")):
         key = obj.shape_key_add(name=label, from_mix=False)
         key.slider_min = -1
+        key.value = 0.0
         for vert, factors in zip(key.data, modes):
             vert.co.x += radius * 1.5 * factors[k]
     return obj

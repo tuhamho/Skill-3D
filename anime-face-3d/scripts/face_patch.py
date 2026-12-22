@@ -122,6 +122,8 @@ def build_face(name="Face", *, span=1.0, gaze=(0.0, 0.0), steps=32,
     obj.shape_key_add(name="Basis", from_mix=False)
     for label, offsets in changes.items():
         block = obj.shape_key_add(name=label, from_mix=False)
+        # Blender can initialize newly added shape keys at full strength.
+        block.value = 0.0
         for index, amount in offsets.items():
             block.data[index].co.z += amount
     return obj

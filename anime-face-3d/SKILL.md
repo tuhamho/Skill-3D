@@ -29,6 +29,8 @@ for frame, amount in [(1, 0), (4, 1), (5, 1), (9, 0)]:
 
 Ví dụ mô phỏng một lần chớp ở 30 hình/giây. `Blink.L` là mắt trái của nhân vật ở phía +X. Cho `BrowUp` lên nhẹ trước lúc mở miệng nếu muốn nét bất ngờ. `Smile` nâng khóe môi, `JawOpen` mở khoảng tối ở giữa. Với lời thoại, cần thêm thế môi tròn, môi khép và chuyển động hàm phù hợp âm thanh. Đoạn mẫu chưa có răng, lưỡi hay xương hàm.
 
+Cụm mặt mới tạo mở cả hai mắt, miệng khép và các khóa biểu cảm có giá trị 0. Nếu mở tệp cũ thấy mắt tự nhắm, kiểm tra giá trị mặc định của từng khóa và các đường hoạt ảnh trước khi sửa lưới. Khi đó, thử trên bản sao chưa có hoạt ảnh, đặt lại các khóa biểu cảm về 0 rồi chớp từng bên.
+
 ## Ghép vào đầu và kiểm tra ở trạng thái khó
 
 1. Đặt gốc vào trung điểm mắt, xoay theo mặt rồi gắn cả cụm vào xương đầu, giữ nguyên ma trận thế giới khi gắn. Thử xoay đầu 45°. Nếu lớp mắt nổi ở góc nghiêng, chỉnh độ cong hoặc chiếu lên bề mặt đích với khoảng cách riêng từng lớp. Chiếu mọi lớp cùng một độ sâu dễ gây nhấp nháy. Giữ cùng thứ tự đỉnh giữa Basis và các khóa.

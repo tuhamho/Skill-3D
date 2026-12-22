@@ -53,6 +53,10 @@ def test_face():
     assert all(p.normal.y < 0 for p in obj.data.polygons)
     keys = obj.data.shape_keys.key_blocks
     assert len(keys) == 6
+    assert all(k.value == 0 for k in keys if k.name != "Basis")
+    bpy.context.view_layer.update()
+    resting = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    assert all((v.co-b.co).length < 1e-7 for v,b in zip(resting.data.vertices,keys["Basis"].data))
     for side, sign in (("L", 1), ("R", -1)):
         blink = keys["Blink." + side]
         moved = [v.co for v, b in zip(blink.data, keys["Basis"].data) if (v.co-b.co).length > 1e-7]
@@ -79,6 +83,7 @@ def test_hair():
         assert len(obj.data.polygons) == count * (80 * 8 + 2)
         blocks = obj.data.shape_keys.key_blocks
         for k in ("SwingSin", "SwingCos"):
+            assert blocks[k].value == 0
             for strand in range(count):
                 offset = strand * 81 * 8
                 for i in range(offset, offset + 8):
