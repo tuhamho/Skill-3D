@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiểm tra chuyển động 3D"
+  short_description: "Tìm khung hình bị giãn tay, trượt chân hoặc xuyên vật"
+  default_prompt: "Dùng $game-animation-qa để tìm chính xác lúc tay nhân vật bị giãn, xoay sai hoặc xuyên vật khi di chuyển quân cờ."

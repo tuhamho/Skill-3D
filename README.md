@@ -1,12 +1,24 @@
 # Skill 3D
 
-Ba skill tiếng Việt cho Codex, đúc kết từ quá trình làm game **Làng Anh Đào**. Mỗi thư mục có thể dùng riêng. Nếu muốn tạo nhân vật giống Yuki, hãy bắt đầu từ [cách dựng theo phong cách Yuki](nhan-vat-game-3d/references/phong-cach-yuki.md).
+Bộ skill tiếng Việt cho Codex, đúc kết từ quá trình làm game **Làng Anh Đào**. Mỗi thư mục có thể dùng riêng. Nếu muốn tạo nhân vật giống Yuki, hãy bắt đầu từ [cách dựng theo phong cách Yuki](nhan-vat-game-3d/references/phong-cach-yuki.md).
 
 | Bạn muốn làm gì? | Skill | Công cụ đi kèm |
 | --- | --- | --- |
 | Dựng nhân vật anime, xử lý tóc và vải, gắn xương, kiểm tra chuyển động | [`$nhan-vat-game-3d`](nhan-vat-game-3d/SKILL.md) | [Kiểm tra GLB](nhan-vat-game-3d/scripts/inspect_glb.py) và [tạo lọn tóc trong Blender](nhan-vat-game-3d/scripts/tapered_lock.py) |
 | Sửa gốc ngón cái, cổ tay, tầm với hoặc tư thế cầm vật | [`$tay-cam-vat-3d`](tay-cam-vat-3d/SKILL.md) | [Tính vị trí khuỷu, cổ tay và đo điểm kẹp](tay-cam-vat-3d/scripts/grip.mjs) |
 | Dựng cảnh Three.js, giữ rõ đường đi và tìm đoạn giật khi xoay máy | [`$canh-game-threejs`](canh-game-threejs/SKILL.md) | [Đo thời gian khung hình](canh-game-threejs/scripts/frame_probe.mjs) |
+
+## Tự kiểm tra và sửa lỗi
+
+| Skill | Cách dùng | Công cụ |
+| --- | --- | --- |
+| [`$auto-qa-fix`](auto-qa-fix/SKILL.md) | Chạy thử, chụp ảnh, tìm lỗi, sửa mã theo yêu cầu rồi chạy lại | [Kịch bản và hướng dẫn](auto-qa-fix/references/kich-ban.md) |
+| [`$game-animation-qa`](game-animation-qa/SKILL.md) | Đo cổ tay, độ giãn, trượt chân, xuyên vật và khung thiếu | [Phân tích chuyển động](game-animation-qa/scripts/inspect.mjs) |
+| [`$game-optimization`](game-optimization/SKILL.md) | So thời gian khung, số khung chậm liên tiếp, bộ nhớ và dung lượng | [So hai lần đo](game-optimization/scripts/budget.mjs) |
+
+> Dùng `$auto-qa-fix` chạy thử lượt đi của máy trên bản cục bộ. Chụp lúc Hana cầm quân ở ô xa và khi thu tay, xác định nguyên nhân ngón tay bị lệch, sửa rồi chạy lại cùng nước đi. Cho xem ảnh trước và sau.
+
+Codex thực hiện vòng kiểm tra trong phiên làm việc. Công cụ chụp web cần Node.js, Playwright hoặc playwright-core và Chrome, Edge hoặc Chromium phù hợp. Các ảnh, video và báo cáo chỉ lưu cục bộ. Với chuyển động 3D, kết hợp ảnh và số đo lấy từ engine.
 
 ## Cài trên máy khác
 
@@ -46,6 +58,8 @@ Chạy từ thư mục gốc của kho. Các bài thử dùng dữ liệu tự t
 python -B tests/test_glb.py
 node tests/test_ik.mjs
 node tests/test_frames.mjs
+node tests/test_motion_budget.mjs
+node tests/test_qa.cjs
 ```
 
 Để thử tạo lọn tóc, dùng Blender ở chế độ nền. Bài thử mở cảnh trống, gắn xương, thử uốn tóc, xuất GLB và mở lại tệp Blender trong thư mục tạm.

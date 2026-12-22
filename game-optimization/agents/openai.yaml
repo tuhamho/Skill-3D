@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tối ưu hiệu năng game"
+  short_description: "Đo khung hình, bộ nhớ và kích thước trước và sau sửa"
+  default_prompt: "Dùng $game-optimization để tìm đoạn game khựng khi chạy qua làng, đo chi phí bộ nhớ và so sánh sau khi sửa."

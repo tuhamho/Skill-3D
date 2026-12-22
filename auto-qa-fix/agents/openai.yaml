@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tự kiểm tra và sửa lỗi"
+  short_description: "Chạy thử, chụp ảnh, sửa nguyên nhân và thử lại"
+  default_prompt: "Dùng $auto-qa-fix để tự chạy game, xem ảnh từng bước, sửa lỗi trong phạm vi yêu cầu và kiểm tra lại trên máy tính lẫn màn hình nhỏ."
