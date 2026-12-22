@@ -19,7 +19,7 @@ Thu lại sự kiện thật, thời điểm lấy vật, thả vật, đổi ta
 import {inspectMotion} from './scripts/inspect.mjs'
 const report = inspectMotion(samples, {
   segments: [{a:'shoulder', b:'elbow', rest:0.31, tolerance:0.005}],
-  angles: [{a:'elbow', b:'wrist', c:'knuckles', maxDegrees:32}],
+  angles: [{a:'elbow', b:'wrist', c:'knuckles', maxDegrees:32, maxYawDegrees:15}],
   maxStep: 0.025,
   clearance: {cuff:-0.002},
   slide: {heel:0.008},
@@ -32,6 +32,8 @@ Các số minh họa theo mét. tolerance là sai lệch tuyệt đối. slide �
 ## Trường hợp cổ tay bị quẹo khi nhấc quân
 
 Đặt knuckles ở giữa gốc ngón trỏ và ngón giữa trên lưới sau biến dạng. Góc giữa hướng khuỷu → cổ tay và cổ tay → knuckles bằng 0° khi thẳng. Số đo này bao gồm cả gập dọc và lệch ngang, không đo xoắn quanh trục cẳng tay. Để tách lệch ngang, chiếu hai hướng lên mặt bàn, bỏ qua hướng chiếu gần 0 và ghi lại phía lệch theo trục đứng. Với xoắn, so thêm pháp tuyến mu bàn tay. Chọn ngưỡng theo tư thế đã duyệt của từng nhân vật.
+
+`maxDegrees` đo góc gập 3D. `maxYawDegrees` đo trị tuyệt đối của góc lệch trên mặt phẳng XZ. Khi hướng gần thẳng đứng, hình chiếu ngang quá ngắn để xác định góc. Phép đo yaw bỏ qua mẫu đó, ghi số mẫu đo được trong `samples` và báo lỗi khi không có mẫu hợp lệ. Hai giới hạn dùng độc lập. Trước khi kết luận, kiểm tra cả số mẫu lẫn giá trị xấu nhất.
 
 Lấy mẫu cả lúc máy tự đi, gồm lượt nhấc, đi chéo tới ô xa, thả và thu tay. `maxStep` giới hạn khoảng thời gian giữa hai mẫu theo giây. Nếu thiếu khung, lấy lại dữ liệu thay vì nội suy để làm đẹp kết quả. Mỗi phép đo trả về `worst.i` là chỉ số bắt đầu từ 0 và `worst.t` là thời điểm. Nếu không có hai khung tì liên tiếp, phép kiểm tra trượt báo thiếu mẫu.
 

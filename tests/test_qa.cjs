@@ -59,6 +59,21 @@ async function test(){
   assert.equal(e.runs[0].shots.length,2)
   assert.match(fs.readFileSync(dir('tap/index.html'),'utf8'),/intentional &lt;failure&gt;/)
   assert.equal(JSON.parse(fs.readFileSync(dir('tap/report.json'),'utf8')).ok,false)
+  const f=await run({target:plan.target,profiles},dir('limits'),{dir:tmp,
+    exercise:async({page,act,profile,item,shot})=>{
+      if(!profile.touch){
+        item.metrics.push({kind:'Pose',summary:'<limit> 15°',ok:false})
+        await shot('hand',{caption:'Góc <ngang>'})
+      }else{
+        await page.locator('main').evaluate(el=>{el.style.height='850px'})
+        await act({do:'fits',selector:'main',vertical:true})
+      }
+    }})
+  assert.equal(f.ok,false)
+  assert.match(f.runs[0].errors.join(),/Failed metric/)
+  assert.match(f.runs[1].errors.join(),/vertical overflow/)
+  const html=fs.readFileSync(dir('limits/index.html'),'utf8')
+  assert.ok(html.includes('&lt;limit&gt; 15°') && html.includes('Góc &lt;ngang&gt;'))
   console.log('QA screenshots, DOM errors, overflow, pixel diff, touch, console, HTML report OK')
   fs.rmSync(tmp,{recursive:true})
 }

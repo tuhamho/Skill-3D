@@ -8,7 +8,7 @@ const frames=Array.from({length:6},(_,i)=>({
 }))
 const rules={
   segments:[{a:'elbow',b:'wrist',rest:.3,tolerance:.002}],
-  angles:[{a:'elbow',b:'wrist',c:'knuckles',maxDegrees:25}],
+  angles:[{a:'elbow',b:'wrist',c:'knuckles',maxDegrees:25,maxYawDegrees:15}],
   slide:{heel:.003},speed:{wrist:3},clearance:{cuff:-.001},maxStep:.025
 }
 const ok=inspectMotion(frames,rules)
@@ -25,7 +25,17 @@ broken[5].t+=.08
 const bad=inspectMotion(broken,rules)
 assert.equal(bad.ok,false)
 assert.deepEqual(Object.fromEntries(bad.issues.map(m=>[m.kind,m.worst.i])),
-  {length:2,bend:2,slip:2,speed:2,gap:4,step:5})
+  {length:2,bend:2,yaw:2,slip:2,speed:2,gap:4,step:5})
+const flex=structuredClone(frames)
+for(const f of flex)f.points.knuckles=[.39,-.09,0]
+assert.deepEqual(inspectMotion(flex,rules).issues.map(x=>x.kind),['bend'])
+for(const f of flex)f.points.knuckles=[.30,-.09,0]
+const vertical=inspectMotion(flex,{angles:[{a:'elbow',b:'wrist',c:'knuckles',maxYawDegrees:10}]})
+assert.equal(vertical.issues[0].reason,'no samples')
+flex[0].points.knuckles=[.39,0,.09]
+const partial=inspectMotion(flex,rules).metrics.find(x=>x.kind==='yaw')
+assert.equal(partial.samples,1)
+assert.ok(Math.abs(partial.worst.value-45)<1e-9)
 assert.equal(bad.metrics.find(m=>m.kind==='bend').worst.value,90)
 assert.equal(inspectMotion(frames,{slide:{toe:.05}}).issues[0].reason,'no samples')
 assert.throws(()=>inspectMotion([frames[0],frames[0]],rules),/Time/)

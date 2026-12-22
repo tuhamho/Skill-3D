@@ -36,10 +36,47 @@ function safeText(value){
 }
 function html(data) {
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-  return '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiểm tra giao diện</title><style>body{background:#fcf9f5;color:#282340;font:16px/1.5 system-ui;margin:4vw}article{margin:1em 0 3em}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}figure{margin:0;padding:12px;background:white;border:1px solid #ded8ea;border-radius:14px;overflow-wrap:anywhere}img,video{max-width:100%;max-height:68vh;display:block;margin:8px auto}li{color:#a52149;overflow-wrap:anywhere}b{color:#453279}small{color:#645579}</style><h1>Kết quả kiểm tra</h1><p>Chọn ảnh để xem bản gốc. Cần xem trực tiếp các khung hình trước khi kết luận về tạo hình hoặc chuyển động.</p>'+
-  data.runs.map(r=>'<article><h2>'+esc(r.name)+' · '+r.width+' × '+r.height+' · '+(r.errors.length?'Có lỗi':'Đạt các phép thử')+'</h2><ul>'+r.errors.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>'+
-    (r.video?'<video controls src="'+esc(r.video)+'"></video>':'')+'<section>'+r.shots.map(s=>'<figure><b>'+esc(s.file)+'</b> <small>+'+s.ms+' ms</small><a href="'+esc(s.file)+'"><img loading="lazy" src="'+esc(s.file)+'" alt="Ảnh kiểm thử"></a>'+
-    (s.diff?'<a href="'+esc(s.diff)+'">Xem phần thay đổi · '+(100*s.fraction).toFixed(3)+'%</a>':'')+'</figure>').join('')+'</section></article>').join('')+'</html>'
+  const notes=list=>list.length?'<ul>'+list.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':''
+  function metric(m){
+    if(!m||typeof m!=='object')return ''
+    const summary=m.summary??(m.kind==='rAF'&&Number.isFinite(m.p95)&&Number.isFinite(m.fps)?
+      m.samples+' khoảng khung · p95 '+m.p95.toFixed(2)+' ms · '+m.fps.toFixed(1)+' FPS':'')
+    if(!summary)return ''
+    return '<div class="metric"><b>'+esc(m.kind||'Phép đo')+'</b><span>'+esc(summary)+'</span></div>'
+  }
+  function figure(s){
+    return '<figure><a href="'+esc(s.file)+'"><img loading="lazy" src="'+esc(s.file)+'" alt="'+esc(s.caption||s.file)+'"></a>'+
+      '<figcaption><b>'+esc(s.caption||s.file)+'</b><small>+'+(s.ms/1000).toFixed(2)+' s</small></figcaption>'+
+      (s.diff?'<a href="'+esc(s.diff)+'">Xem phần thay đổi · '+(100*s.fraction).toFixed(3)+'%</a>':'')+'</figure>'
+  }
+  function profile(r){
+    return '<article><header><h2>'+esc(r.name)+' <small> · '+r.width+' × '+r.height+'</small></h2>'+
+      (r.errors.length?'<strong class="err">Có lỗi</strong>':'<strong>Đạt các phép thử</strong>')+'</header>'+
+      '<div class="err">'+notes(r.errors)+'</div>'+
+      (r.warnings.length?'<details><summary>Cảnh báo ('+r.warnings.length+')</summary>'+notes(r.warnings)+'</details>':'')+
+      (r.steps.length?'<details><summary>Thao tác ('+r.steps.length+')</summary><ol>'+r.steps.map(s=>'<li>'+esc(s.action)+' · '+
+        (s.ok?'Đạt':'Cần kiểm tra')+'</li>').join('')+'</ol></details>':'')+
+      '<aside>'+r.metrics.map(metric).join('')+'</aside>'+
+      (r.video?'<video controls preload="metadata" src="'+esc(r.video)+'"></video>':'')+
+      '<section>'+r.shots.map(figure).join('')+'</section></article>'
+  }
+  return `<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kết quả kiểm tra</title><style>
+*{box-sizing:border-box}body{background:#faf8f6;color:#292341;font:16px/1.5 system-ui;margin:0;padding:clamp(16px,4vw,48px);overflow-wrap:anywhere}
+main{margin:auto;max-width:1240px}h1{margin:.25em 0;font:700 clamp(28px,4vw,46px)/1.15 Georgia,serif}
+h2{font-size:1.35rem;margin:0}header,figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-top:1px solid #d9d1e0;padding:1.1rem 0}article{margin:1.4em 0 3em}
+section,aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));margin:1rem 0}
+.metric{background:#eeeaf7;padding:.85rem 1rem;border-radius:14px;display:grid;align-content:start;gap:.25rem}
+figure{margin:0;padding:10px;background:white;border:1px solid #ded8ea;border-radius:16px}
+img,video{max-width:100%;max-height:72vh;display:block;margin:0 auto 10px;border-radius:9px}
+strong{background:#ddf3e9;color:#185744;padding:5px 12px;border-radius:24px;font-size:.9rem}
+.err{color:#9c1f43}strong.err{background:#ffe1e0}b,a{color:#483079}small{color:#645579;font-weight:500}
+summary{cursor:pointer;padding:.4rem 0}p{max-width:76ch}figcaption{padding:3px}
+</style><main><small>KIỂM TRA CỤC BỘ · ${esc(data.browser||'Trình duyệt')} · <a href="report.json">Dữ liệu</a></small>
+<h1>Kết quả kiểm tra</h1><p>Chọn ảnh để xem bản gốc. Mốc thời gian dưới ảnh tính từ đầu lượt kiểm tra. Cần xem trực tiếp các khung hình để đánh giá tạo hình và chuyển động.</p>
+${data.fatal?'<p class="err">'+esc(data.fatal)+'</p>':''}${data.runs.map(profile).join('')}</main></html>`
 }
 async function compare(helper,base,next,tolerance,output) {
   const url=b=>'data:image/png;base64,'+b.toString('base64')
@@ -131,6 +168,7 @@ async function run(plan,out,{dir=process.cwd(),baseline,exercise}={}) {
           const source=settings.selector?page.locator(settings.selector):page
           const png=await source.screenshot({path:path.join(out,file),timeout})
           const evidence={file,ms,capturedMs:elapsed()}
+          if(settings.caption)evidence.caption=safeText(settings.caption)
           item.shots.push(evidence)
           const max=settings.maxDiff
           if(max!=null){
@@ -178,13 +216,14 @@ async function run(plan,out,{dir=process.cwd(),baseline,exercise}={}) {
             }
             case 'attr': if(await loc.getAttribute(s.name)!==s.value)throw Error('Unexpected '+s.name+' on '+s.selector);break
             case 'fits': {
-              const problems=await (loc||page.locator('body')).evaluateAll((els,profileWidth)=>els.map((e,i)=>{
+              const problems=await (loc||page.locator('body')).evaluateAll((els,{width,height,vertical})=>els.map((e,i)=>{
                 const r=e.getBoundingClientRect()
                 const style=getComputedStyle(e)
                 return r.width<=0||r.height<=0||style.visibility!=='visible'||style.opacity==='0'||
-                  r.x < -1||r.right>Math.min(profileWidth,innerWidth)+1||e.scrollWidth>e.clientWidth+1?i:null
-              }),width)
-              if(!problems.length||problems.some(x=>x!==null))throw Error('Missing, hidden or horizontal overflow · '+(s.selector||'body'))
+                  r.x < -1||r.right>Math.min(width,innerWidth)+1||e.scrollWidth>e.clientWidth+1||
+                  (vertical&&(r.y < -1||r.bottom>Math.min(height,innerHeight)+1||e.scrollHeight>e.clientHeight+1))?i:null
+              }),{width,height,vertical:s.vertical===true})
+              if(!problems.length||problems.some(x=>x!==null))throw Error('Missing, hidden or horizontal overflow'+(s.vertical?' / vertical overflow':'')+' · '+(s.selector||'body'))
               break
             }
             case 'shot': await shot(s.name,s);break
@@ -226,6 +265,7 @@ async function run(plan,out,{dir=process.cwd(),baseline,exercise}={}) {
         if(exercise)await exercise({page,profile,act,shot,item})
         else for(const step of plan.steps)await act(step)
         where='finish'
+        for(const m of item.metrics)if(m?.ok===false)error('Failed metric · '+(m.kind||'custom'))
         if(!item.shots.length)await shot('end')
       } catch(e) {
         error(e)
@@ -251,7 +291,7 @@ async function run(plan,out,{dir=process.cwd(),baseline,exercise}={}) {
   } finally {
     if(browser)await browser.close().catch(()=>{})
     fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2))
-    fs.writeFileSync(path.join(out,'index.html'),html(report)+(report.fatal?'<p>Lỗi khởi chạy. Xem report.json.</p>':''))
+    fs.writeFileSync(path.join(out,'index.html'),html(report))
   }
   return report
 }

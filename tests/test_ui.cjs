@@ -19,6 +19,7 @@ async function exercise({page,profile,act,shot}){
   await pick('#open')
   await wait('dialog[open]')
   await fits('dialog')
+  await act({do:'fits',selector:'dialog',vertical:true})
   await fits('label')
   await fits('button[type=submit]')
   await expect('#preview','Yuki')

@@ -22,8 +22,8 @@ Thay các tên phần tử dưới đây bằng giao diện thật. Đường d�
     {"do":"click","selector":"#hana"},
     {"do":"wait","selector":"#hana[aria-pressed=true]"},
     {"do":"text","selector":"#name","includes":"Hana"},
-    {"do":"fits","selector":"main"},
-    {"do":"shot","name":"chosen"},
+    {"do":"fits","selector":"main","vertical":true},
+    {"do":"shot","name":"chosen","caption":"Sau khi chọn Hana"},
     {"do":"frames","count":60}
   ]
 }
@@ -32,6 +32,8 @@ Thay các tên phần tử dưới đây bằng giao diện thật. Đường d�
 Mỗi cấu hình dùng phiên mới. Mỗi lỗi thao tác dừng cấu hình đó, thử chụp màn hình lỗi và tiếp tục cấu hình tiếp theo. Mở `index.html` cùng `report.json`. Mã thoát khác 0 khi có lỗi. Cảnh báo cần xem riêng. Không có lỗi tự động vẫn có thể có lỗi hình ảnh. Trang tệp chạy ngoại tuyến. Với máy chủ cục bộ dùng `http://127.0.0.1:PORT/...` hoặc localhost, cho phép tài nguyên cùng nguồn. Dùng máy chủ thử không ghi vào dữ liệu thật. Kiểm tra dữ liệu trên màn hình trước khi bật ghi hình.
 
 ## Thao tác
+
+Thêm `vertical: true` cho `fits` để bắt cả tràn dọc và nút ngoài khung. Dùng cho hộp thoại cần hiện trọn, bỏ khi vùng được phép cuộn. Đặt `caption` cho ảnh nếu cần chú thích tiếng Việt. Trong `exercise`, thêm số đo bằng `item.metrics.push({kind:'Cổ tay', summary:'Góc lệch 6°', ok:true})` với giá trị tính từ mỗi lượt. `ok:false` đánh dấu lượt thất bại. Đưa chi tiết số liệu vào cùng đối tượng để lưu trong JSON. Chỉ dùng dữ liệu tuần tự hóa được và không có thông tin cá nhân.
 
 - `wait` nhận selector và state của Playwright, mặc định visible. Đặt `timeout` ở gốc theo mili giây. Dùng dấu hiệu kết thúc thật trước `text` (chứa chuỗi), `attr` (name và value chính xác) hoặc `fits` (có kích thước, nằm ngang trong màn hình, không tràn chiều ngang). Phép đo này không phát hiện mọi lớp phủ.
 - `click`, `tap`, `select` dùng selector. Với select truyền value. Dùng tap riêng trên profile có touch. `press` và `hold` nhận key, hold nhận thêm ms. `drag` nhận selector, from và to là cặp [x,y] tương đối 0..1, dùng chuột. Dùng `pause` có ms để lấy mẫu thời gian xác định.
