@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thế giới mở 3D"
+  short_description: "Chia vùng, xử lý va chạm và lưu mốc khám phá"
+  default_prompt: "Dùng $open-world-3d để chia vùng quanh bến đò và thử va chạm khi chạy qua cầu."

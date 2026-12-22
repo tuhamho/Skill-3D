@@ -1,0 +1,4 @@
+interface:
+  display_name: "Giao diện game anime"
+  short_description: "Thiết kế HUD, hộp thoại và menu chọn nhân vật"
+  default_prompt: "Dùng $game-ui-anime làm màn hình chọn nhân vật dễ đọc trên cả máy tính và điện thoại, giữ rõ khuôn mặt và thử bằng bàn phím."

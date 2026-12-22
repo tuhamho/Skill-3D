@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hành vi và lịch sinh hoạt NPC"
+  short_description: "Lập lịch đi lại, trò chuyện và xử lý NPC bị kẹt"
+  default_prompt: "Dùng $npc-behavior cho một NPC đi từ quán tới phòng cờ, dừng trò chuyện rồi tiếp tục hành trình. Thử cả lúc cửa bị chặn."

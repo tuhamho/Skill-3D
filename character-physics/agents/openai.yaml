@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vật lý nhân vật"
+  short_description: "Mô phỏng tóc, vải và phụ kiện có va chạm"
+  default_prompt: "Dùng $character-physics để xử lý tóc và vạt áo xuyên lưng khi nhân vật chạy."

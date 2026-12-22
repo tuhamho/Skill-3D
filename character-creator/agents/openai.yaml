@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tùy chỉnh nhân vật"
+  short_description: "Thử đồ, đổi hình thể và lưu preset nhân vật"
+  default_prompt: "Dùng $character-creator để dựng màn hình thử đồ có lưu preset và xử lý mũ xung đột với tóc."

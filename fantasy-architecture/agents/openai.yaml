@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiến trúc giả tưởng"
+  short_description: "Dựng nhà, bố trí nội thất và kiểm tra lối cửa"
+  default_prompt: "Dùng $fantasy-architecture để dựng hiệu thuốc mái dốc có cửa trượt và lối đi thông thoáng."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Camera trong game"
+  short_description: "Đổi góc nhìn, tránh tường và chuyển cảnh mượt"
+  default_prompt: "Dùng $game-camera để đổi từ góc nhìn thứ ba về góc nhìn thứ nhất khi vào nhà."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gắn xương trong Blender"
+  short_description: "Gắn xương, gán trọng số và thử biến dạng GLB"
+  default_prompt: "Dùng $auto-rig-3d để gắn xương cho GLB tĩnh và kiểm tra từng chi sau khi xuất."

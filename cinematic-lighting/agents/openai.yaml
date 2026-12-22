@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ánh sáng điện ảnh"
+  short_description: "Cân sáng ngày đêm và giữ bóng đổ ổn định"
+  default_prompt: "Dùng $cinematic-lighting để chuyển từ chiều sang đêm và giảm rung bóng ở cổng làng."

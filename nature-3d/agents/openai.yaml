@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thiên nhiên 3D"
+  short_description: "Rải cây, hoa và cỏ theo địa hình, tạo gió và sóng"
+  default_prompt: "Dùng $nature-3d để phủ cỏ hoa ven suối và tạo gió nhẹ trên tán cây."

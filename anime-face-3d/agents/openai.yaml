@@ -1,0 +1,4 @@
+interface:
+  display_name: "Khuôn mặt anime 3D"
+  short_description: "Dựng mắt, miệng và phối biểu cảm trên khuôn mặt 3D"
+  default_prompt: "Dùng $anime-face-3d tạo cặp mắt biết chớp và kiểm tra nụ cười khi mở miệng trong Blender."

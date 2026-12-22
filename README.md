@@ -1,12 +1,42 @@
 # Skill 3D
 
-Bộ skill tiếng Việt cho Codex, đúc kết từ quá trình làm game **Làng Anh Đào**. Mỗi thư mục có thể dùng riêng. Nếu muốn tạo nhân vật giống Yuki, hãy bắt đầu từ [cách dựng theo phong cách Yuki](nhan-vat-game-3d/references/phong-cach-yuki.md).
+20 skill tiếng Việt cho Codex, đúc kết từ quá trình làm game **Làng Anh Đào**. Mỗi thư mục dùng được riêng. Nếu muốn tạo nhân vật giống Yuki, hãy bắt đầu từ [cách dựng theo phong cách Yuki](nhan-vat-game-3d/references/phong-cach-yuki.md). Nếu cần tìm lỗi đang xảy ra trong game, thử [tự kiểm tra và sửa lỗi](auto-qa-fix/SKILL.md).
+
+## Bắt đầu với nhân vật và cảnh
 
 | Bạn muốn làm gì? | Skill | Công cụ đi kèm |
 | --- | --- | --- |
 | Dựng nhân vật anime, xử lý tóc và vải, gắn xương, kiểm tra chuyển động | [`$nhan-vat-game-3d`](nhan-vat-game-3d/SKILL.md) | [Kiểm tra GLB](nhan-vat-game-3d/scripts/inspect_glb.py) và [tạo lọn tóc trong Blender](nhan-vat-game-3d/scripts/tapered_lock.py) |
 | Sửa gốc ngón cái, cổ tay, tầm với hoặc tư thế cầm vật | [`$tay-cam-vat-3d`](tay-cam-vat-3d/SKILL.md) | [Tính vị trí khuỷu, cổ tay và đo điểm kẹp](tay-cam-vat-3d/scripts/grip.mjs) |
 | Dựng cảnh Three.js, giữ rõ đường đi và tìm đoạn giật khi xoay máy | [`$canh-game-threejs`](canh-game-threejs/SKILL.md) | [Đo thời gian khung hình](canh-game-threejs/scripts/frame_probe.mjs) |
+
+## Tạo hình và tùy chỉnh nhân vật
+
+| Skill | Khi nên dùng | Công cụ minh họa |
+| --- | --- | --- |
+| [`$anime-face-3d`](anime-face-3d/SKILL.md) | Dựng mắt, mi, mày, miệng và phối biểu cảm | [Cụm mặt cong, chớp mắt, cười và mở miệng](anime-face-3d/scripts/face_patch.py) |
+| [`$anime-hair-3d`](anime-hair-3d/SKILL.md) | Dựng tóc theo lớp, tết tóc, buộc đuôi ngựa | [Lọn tóc có UV và điều khiển dao động](anime-hair-3d/scripts/hair_paths.py) |
+| [`$anime-clothing`](anime-clothing/SKILL.md) | Tạo váy xếp nếp, tay áo, ren và phụ kiện | [Lưới vải có đường nối và nhóm đỉnh neo](anime-clothing/scripts/pleated_shell.py) |
+| [`$anime-shader`](anime-shader/SKILL.md) | Giảm độ bóng nhựa của da, tóc, vải | [Vật liệu mờ và ba dải màu](anime-shader/scripts/matte_tones.py) |
+| [`$auto-rig-3d`](auto-rig-3d/SKILL.md) | Gắn xương ban đầu cho GLB tĩnh dạng người dang tay chữ T | [Bộ 19 xương, trọng số và phép thử gập chi](auto-rig-3d/scripts/rig_glb.py) |
+| [`$character-physics`](character-physics/SKILL.md) | Thêm độ trễ tóc, vải, dây treo và va chạm với cơ thể | [Chuỗi điểm và lưới vải](character-physics/scripts/secondary.mjs) |
+| [`$character-creator`](character-creator/SKILL.md) | Thử đồ, đổi tóc, màu mắt và hình thể, lưu lựa chọn | [Danh mục, xung đột và khôi phục lựa chọn](character-creator/scripts/preset.mjs) |
+
+Khi dựng mới, gắn xương lên cơ thể tĩnh trước khi thêm biểu cảm. Công cụ tự gắn xương từ chối mẫu có sẵn skin, morph hoặc clip. Với nhân vật đã có xương, giữ bộ xương cũ và kiểm tra lại sau khi đổi trang phục. Xem ảnh sau biến dạng để quyết định chỗ cần sơn lại trọng số.
+
+## Thế giới, camera và tương tác
+
+| Skill | Khi nên dùng | Công cụ minh họa |
+| --- | --- | --- |
+| [`$open-world-3d`](open-world-3d/SKILL.md) | Tải vùng quanh người chơi, di chuyển và khám phá | [Quét va chạm và lưu mốc](open-world-3d/scripts/world.mjs) |
+| [`$fantasy-architecture`](fantasy-architecture/SKILL.md) | Dựng nhà, mái, cửa trượt và đồ đạc | [Mặt bằng và vật cản](fantasy-architecture/scripts/cottage.mjs) |
+| [`$nature-3d`](nature-3d/SKILL.md) | Phủ cây cỏ, tạo gió, sóng nước liền giữa vùng | [Rải theo tọa độ và lấy mẫu bề mặt](nature-3d/scripts/meadow.mjs) |
+| [`$cinematic-lighting`](cinematic-lighting/SKILL.md) | Cân sáng ngày đêm, hạn chế rung bóng | [Chu kỳ sáng và vùng đổ bóng](cinematic-lighting/scripts/daylight.mjs) |
+| [`$game-camera`](game-camera/SKILL.md) | Đổi góc nhìn, thu gần khi vướng tường | [Vị trí, điểm nhìn và chuyển cảnh](game-camera/scripts/camera.mjs) |
+| [`$npc-behavior`](npc-behavior/SKILL.md) | Lập lịch, đối thoại, tìm lại đường khi bị kẹt | [Quyết định theo thời gian và khoảng cách](npc-behavior/scripts/routine.mjs) |
+| [`$game-ui-anime`](game-ui-anime/SKILL.md) | Làm HUD, hộp thoại và điều khiển cho màn hình hẹp | [Mẫu chọn nhân vật mở được ngoại tuyến](game-ui-anime/assets/selector.html) |
+
+Các mô-đun thế giới trả về dữ liệu để nối vào engine. Tọa độ theo mét với Y hướng lên, góc theo radian. Trong Blender, Z hướng lên. Kiểm tra chuyển trục tại bước xuất hoặc nhập để tránh xoay hai lần. Ví dụ đặt nhân vật ở (x, y, z) trong Blender, phép đổi sang chuẩn glTF thường cho (x, z, −y).
 
 ## Tự kiểm tra và sửa lỗi
 
@@ -52,20 +82,26 @@ Có thể kết hợp [Anime Character Studio](https://github.com/ycwdjb599-hub/
 
 ## Kiểm tra công cụ
 
-Chạy từ thư mục gốc của kho. Các bài thử dùng dữ liệu tự tạo, không cần tài sản của game. Dùng Python 3.10 trở lên cho phần GLB và Node.js cho hai mô-đun JavaScript.
+Chạy từ thư mục gốc của kho. Các bài thử dùng dữ liệu tự tạo, không cần tài sản của game. Dùng Python 3.10 trở lên cho phần GLB. Các mô-đun JavaScript đã được thử bằng Node.js 24. Với ví dụ trong từng skill, chạy từ chính thư mục skill hoặc điều chỉnh đường dẫn import.
 
 ```sh
 python -B tests/test_glb.py
-node tests/test_ik.mjs
-node tests/test_frames.mjs
-node tests/test_motion_budget.mjs
-node tests/test_qa.cjs
+node --test tests/test_*.mjs
 ```
 
-Để thử tạo lọn tóc, dùng Blender ở chế độ nền. Bài thử mở cảnh trống, gắn xương, thử uốn tóc, xuất GLB và mở lại tệp Blender trong thư mục tạm.
+Hai bài thử giao diện cần Playwright và trình duyệt. Nếu thư viện được cài ở dự án khác, đặt `QA_NODE_ROOT` trỏ tới thư mục chứa package.json của dự án đó. Mặc định dùng Chrome. Đặt `QA_BROWSER=msedge` để thử Edge, hoặc `bundled` để dùng Chromium đi kèm Playwright. Tùy chọn video riêng của công cụ chụp cần FFmpeg tương thích với Playwright.
 
 ```sh
-blender --background --factory-startup --python-exit-code 1 --python tests/test_blender.py
+node tests/test_qa.cjs
+node tests/test_ui.cjs
+```
+
+Dùng Blender ở chế độ nền riêng, đã thử trên 5.1.2 có hỗ trợ glTF. Ba bài thử lần lượt kiểm tra uốn tóc và mở lại cảnh, biểu cảm và vật liệu, gắn xương và nạp lại GLB. Mỗi bài dùng một phiên mới.
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/test_blender.py
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/test_visual_blender.py
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tests/test_rig_blender.py
 ```
 
 Với mẫu riêng, thay tên tệp và danh sách chuyển động cho khớp với game của bạn.

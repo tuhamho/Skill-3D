@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trang phục anime"
+  short_description: "Tạo nếp váy, tay áo, viền ren và điểm gắn phụ kiện"
+  default_prompt: "Dùng $anime-clothing dựng váy xếp nếp có viền ren và kiểm tra đường nối UV."

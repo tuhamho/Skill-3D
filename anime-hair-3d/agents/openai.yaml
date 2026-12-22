@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tóc anime 3D"
+  short_description: "Dựng lọn tóc, bím tết và đuôi ngựa có dao động"
+  default_prompt: "Dùng $anime-hair-3d tạo bím tóc ba nhánh và thử độ trễ của ngọn khi quay đầu."

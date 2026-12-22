@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vật liệu anime"
+  short_description: "Cân tông màu và độ nhám cho da, tóc và vải anime"
+  default_prompt: "Dùng $anime-shader tạo ba chất liệu mờ và so màu da, tóc, vải trong Blender."
